@@ -6,6 +6,24 @@
 	<link rel="stylesheet" type="text/css" href="main-Dateien/ifipg.html">
 </head>
 
+<style>
+  .wave span {
+    display: inline-block;        /* needed so transform works on inline text */
+    white-space: pre;             /* keeps spaces from collapsing */
+    animation: wave 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-0.3em); }
+  }
+
+  /* respect users who turn off animations */
+  @media (prefers-reduced-motion: reduce) {
+    .wave span { animation: none; }
+  }
+</style>
 
 <body>
 	<dl><hr></dl>
@@ -38,8 +56,9 @@
 		[<a href="https://daphneodekerken.github.io/PyArg/">documentation</a>]
 	</p>
 	<p>
-		<a href="https://service.scadsai.uni-leipzig.de/ForgettingWeb">ForgettingWeb</a>
+		<a href="https://forgettingweb.aig.fernuni-hagen.de/forgettingweb/">ForgettingWeb</a>
 		[<a href="https://github.com/mattiberthold/ForgettingWeb">code</a>]
+		<span class="wave">← it's back online!</span>
 	</p>
 	<p>
 		<a href="https://github.com/mattiberthold/Forgetting-via-ASP">Forgetting via ASP</a>
@@ -191,6 +210,25 @@
 		document.body.style.backgroundImage = "url('serveimage.gif')";
 	  }
 	};
+</script>
+
+<script>
+  const WAVE_SECONDS = 1.2;
+  const RUN_FOR = 3.8;
+
+  document.querySelectorAll('.wave').forEach(el => {
+    const text = el.textContent;
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.textContent = ch;
+      s.style.setProperty('--i', i);
+      s.style.animationIterationCount = Math.max(1, Math.round(RUN_FOR / WAVE_SECONDS));
+      s.setAttribute('aria-hidden', 'true');
+      el.appendChild(s);
+    });
+  });
 </script>
 
 <style>
